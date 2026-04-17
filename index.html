@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuralBase — AI Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f8eff'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d1320'/%3E%3Ccircle cx='20' cy='20' r='4' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='18' r='4' fill='url(%23g)'/%3E%3Ccircle cx='40' cy='42' r='4' fill='url(%23g)'/%3E%3Ccircle cx='18' cy='44' r='4' fill='url(%23g)'/%3E%3Cpath d='M20 20L44 18L40 42L18 44Z' fill='none' stroke='url(%23g)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 44L32 24L40 42' fill='none' stroke='url(%23g)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <div class="logo-icon">N</div>
+      <div class="logo-text">Neural<span>Base</span></div>
+    </div>
+    <button class="sidebar-close" id="sidebar-close">✕</button>
+  </div>
+
+  <div class="nav-label">Main</div>
+  <div class="nav-item active" data-page="overview">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    Overview
+  </div>
+  <div class="nav-item" data-page="models">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Models
+    <span class="nav-badge" id="model-count-badge">12</span>
+  </div>
+  <div class="nav-item" data-page="analytics">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Analytics
+  </div>
+  <div class="nav-item" data-page="deployments">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    Deployments
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Config</div>
+    <div class="nav-item" data-page="apikeys">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      API Keys
+    </div>
+    <div class="nav-item" data-page="team">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Team
+    </div>
+    <div class="nav-item" data-page="settings">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      Settings
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="user-card">
+      <div class="avatar">AM</div>
+      <div class="user-info">
+        <div class="user-name">Amjad M.</div>
+        <div class="user-role">admin</div>
+      </div>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="header-left">
+      <h1 id="page-title">Overview</h1>
+      <p id="date-display">Loading...</p>
+    </div>
+    <div class="header-right">
+      <div class="time-badge" id="time-display">--:--:--</div>
+      <button class="btn-primary" id="new-model-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="btn-text">New Model</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card blue">
+      <div class="stat-header">
+        <span class="stat-label">API Calls</span>
+        <div class="stat-icon blue">⚡</div>
+      </div>
+      <div class="stat-value" id="api-calls">0</div>
+      <div class="stat-change up" id="api-change">↑ 18.4% vs last week</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-header">
+        <span class="stat-label">Tokens Used</span>
+        <div class="stat-icon green">◈</div>
+      </div>
+      <div class="stat-value" id="tokens">0</div>
+      <div class="stat-change up" id="token-change">↑ 24.1% vs last week</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-header">
+        <span class="stat-label">Active Models</span>
+        <div class="stat-icon purple">◉</div>
+      </div>
+      <div class="stat-value" id="models-count">0</div>
+      <div class="stat-change up">↑ 3 new this month</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-header">
+        <span class="stat-label">Avg Latency</span>
+        <div class="stat-icon amber">◷</div>
+      </div>
+      <div class="stat-value" id="latency">0ms</div>
+      <div class="stat-change down" id="latency-change">↓ 12ms improvement</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-row">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Request Volume</div>
+          <div class="card-sub">Last 7 days — all endpoints</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="live-badge"><div class="live-dot"></div> Live</div>
+          <div class="card-badge" id="volume-badge">+18.4%</div>
+        </div>
+      </div>
+      <div class="bar-chart" id="bar-chart"></div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Inference</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>Training</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Today</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Model Usage</div>
+          <div class="card-sub">By type this month</div>
+        </div>
+      </div>
+      <div class="donut-wrap">
+        <div class="donut-chart">
+          <svg width="140" height="140" viewBox="0 0 140 140" id="donut-svg">
+            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--bg3)" stroke-width="18"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--accent)" stroke-width="18"
+              stroke-dasharray="327" stroke-dashoffset="0" stroke-linecap="round"
+              transform="rotate(-90 70 70)" id="donut1"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--accent2)" stroke-width="18"
+              stroke-dasharray="327" stroke-dashoffset="212" stroke-linecap="round"
+              transform="rotate(-90 70 70)" id="donut2"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--green)" stroke-width="18"
+              stroke-dasharray="327" stroke-dashoffset="278" stroke-linecap="round"
+              transform="rotate(-90 70 70)" id="donut3"/>
+          </svg>
+          <div class="donut-center">
+            <div class="donut-val" id="uptime-val">94%</div>
+            <div class="donut-sub">uptime</div>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="donut-item">
+            <div class="donut-item-left"><div class="donut-color" style="background:var(--accent)"></div>LLM Inference</div>
+            <div class="donut-item-pct" id="d1-pct">65%</div>
+          </div>
+          <div class="donut-item">
+            <div class="donut-item-left"><div class="donut-color" style="background:var(--accent2)"></div>Fine-tuning</div>
+            <div class="donut-item-pct" id="d2-pct">20%</div>
+          </div>
+          <div class="donut-item">
+            <div class="donut-item-left"><div class="donut-color" style="background:var(--green)"></div>Embeddings</div>
+            <div class="donut-item-pct" id="d3-pct">15%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom row -->
+  <div class="bottom-row">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Deployed Models</div>
+          <div class="card-sub">Active endpoints</div>
+        </div>
+        <div class="card-badge" id="model-count-label">12 total</div>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Status</th>
+            <th>Load</th>
+            <th>Req/s</th>
+          </tr>
+        </thead>
+        <tbody id="models-tbody">
+          <tr>
+            <td><div class="model-name">GPT-Vision-4x</div></td>
+            <td><span class="model-tag tag-active">Active</span></td>
+            <td><div class="progress-bar"><div class="progress-fill" id="load-0" style="width:78%"></div></div></td>
+            <td class="req-val" id="req-0">2.4k</td>
+          </tr>
+          <tr>
+            <td><div class="model-name">Claude-Nano</div></td>
+            <td><span class="model-tag tag-active">Active</span></td>
+            <td><div class="progress-bar"><div class="progress-fill" id="load-1" style="width:54%"></div></div></td>
+            <td class="req-val" id="req-1">1.8k</td>
+          </tr>
+          <tr>
+            <td><div class="model-name">EmbedBase-v3</div></td>
+            <td><span class="model-tag tag-beta">Beta</span></td>
+            <td><div class="progress-bar"><div class="progress-fill" id="load-2" style="width:31%"></div></div></td>
+            <td class="req-val" id="req-2">890</td>
+          </tr>
+          <tr>
+            <td><div class="model-name">AudioLM-2</div></td>
+            <td><span class="model-tag tag-idle">Idle</span></td>
+            <td><div class="progress-bar"><div class="progress-fill" id="load-3" style="width:5%"></div></div></td>
+            <td class="req-val" id="req-3">12</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Recent Activity</div>
+          <div class="card-sub">System events</div>
+        </div>
+        <div class="live-badge"><div class="live-dot"></div> Live</div>
+      </div>
+      <div class="activity-list" id="activity-list">
+        <div class="activity-item">
+          <div class="activity-dot-wrap"><div class="activity-dot dot-green"></div></div>
+          <div class="activity-content">
+            <div class="activity-title">Model deployed successfully</div>
+            <div class="activity-desc">GPT-Vision-4x → prod-cluster-01</div>
+          </div>
+          <div class="activity-time">2m ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot-wrap"><div class="activity-dot dot-blue"></div></div>
+          <div class="activity-content">
+            <div class="activity-title">API key rotated</div>
+            <div class="activity-desc">sk-prod-...4x9a by admin</div>
+          </div>
+          <div class="activity-time">14m ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot-wrap"><div class="activity-dot dot-amber"></div></div>
+          <div class="activity-content">
+            <div class="activity-title">Rate limit warning</div>
+            <div class="activity-desc">Endpoint /v1/chat — 89% capacity</div>
+          </div>
+          <div class="activity-time">31m ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot-wrap"><div class="activity-dot dot-purple"></div></div>
+          <div class="activity-content">
+            <div class="activity-title">Fine-tune job completed</div>
+            <div class="activity-desc">claude-nano-ft-v2 — 98.2% accuracy</div>
+          </div>
+          <div class="activity-time">1h ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot-wrap"><div class="activity-dot dot-red"></div></div>
+          <div class="activity-content">
+            <div class="activity-title">Node timeout — auto-recovered</div>
+            <div class="activity-desc">us-east-2 worker restarted</div>
+          </div>
+          <div class="activity-time">2h ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
